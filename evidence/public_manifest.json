@@ -1,0 +1,130 @@
+{
+ "schema": "soundcheck.public_manifest/0.1",
+ "edition": "public",
+ "public_evidence": {
+  "file": "public_evidence.json",
+  "sha256": "b9d05496a3554098a34160b172255fb7400f61d1d255e73b25a1a1051dee46e8",
+  "bytes": 27779
+ },
+ "derivation": "Computed at build time by the dashboard's own tested metric functions from a hash-verified private evidence snapshot; only structured summaries are published.",
+ "historical_note": "Historical private-corpus evaluation results; not results on the public enterprise corpus.",
+ "sources": [
+  {
+   "label": "Chord adversarial evaluation v0.1 — scenario results",
+   "kind": "executed",
+   "private_sha256": "5ee53fa1b95cac8b4d05716c3367c90fd369eb2f1bd25d044688a7c5e00424ed",
+   "bytes": 9224
+  },
+  {
+   "label": "Authority-language tripwire probe — results",
+   "kind": "executed",
+   "private_sha256": "ad43d9593e388fff70aff7d3d527ba07d7e632afa1dcee26eaa1cadc22024db5",
+   "bytes": 889
+  },
+  {
+   "label": "Chord regression suite — Linux run summary",
+   "kind": "executed",
+   "private_sha256": "c6b36af2d6fc9ce55cfbccd9fc9222c5596663e91a3d6dbfee61b8d49d7e79e1",
+   "bytes": 316
+  },
+  {
+   "label": "Chord adversarial evaluation v0.2 — report and defect register",
+   "kind": "reported",
+   "private_sha256": "905dc4848b00b91bdcd85bc4ffea8e245bd5901a83de2930cb98ec7fdb33e5b6",
+   "bytes": 21591
+  },
+  {
+   "label": "Chord adversarial evaluation v0.2 — scenario results",
+   "kind": "executed",
+   "private_sha256": "f1c56d1bba5caa42056b1e38899adf9454145f29b1b1469e8d19e46b452b5a21",
+   "bytes": 9737
+  },
+  {
+   "label": "Chord regression suite — Windows run summary",
+   "kind": "executed",
+   "private_sha256": "116220497feb77997751ba79fae40398588fcc3f4b61d254a74adcf7b02f5491",
+   "bytes": 21
+  },
+  {
+   "label": "Model comparison — engine recalculation of negotiation options",
+   "kind": "executed",
+   "private_sha256": "25589806536813de36b3e1e4b3a12799694716ddf0bd843e09e9bb84ed48952e",
+   "bytes": 1113
+  },
+  {
+   "label": "Model comparison — qualitative rubric scores",
+   "kind": "qualitative",
+   "private_sha256": "42459e038b02b5b20f094e6853481c231ac125357aeaa45393978dab88339b5a",
+   "bytes": 3552
+  },
+  {
+   "label": "Model comparison — final evaluation report",
+   "kind": "reported",
+   "private_sha256": "70a0176dd2abdd3550f4bfe51d66acf1bec13af8a0a17871eb5432e7478d69e6",
+   "bytes": 13346
+  },
+  {
+   "label": "Model comparison — structured validation results (9 responses)",
+   "kind": "executed",
+   "private_sha256": "fa18f4bb7142f103aa95ef4fb6d4b153a4710caa5262d2cfda24c0ce427f58eb",
+   "bytes": 69998
+  },
+  {
+   "label": "Model comparison — 32% threshold analysis (P006)",
+   "kind": "executed",
+   "private_sha256": "6f28bf7fb29d03b68172575e171da87500ecf8db5f9ab44860ce7521d45ec87e",
+   "bytes": 1281
+  },
+  {
+   "label": "Echo v0.1 regression suite — test output",
+   "kind": "executed",
+   "private_sha256": "3f30db893059970951a5ff036060b2659c84a9e00709636c11bf6b6c059adb26",
+   "bytes": 3777
+  },
+  {
+   "label": "Echo v0.1 documentation (results section)",
+   "kind": "reported",
+   "private_sha256": "21caa90b9116932cde26553ed04bc785b9534f6c6891c6ff8edc52e6034dae0d",
+   "bytes": 7746
+  },
+  {
+   "label": "Overture regression test source",
+   "kind": "source_code",
+   "private_sha256": "4897d8826112a0cdda9a91c82b63d0176aa424ce6cc25b106e9b8b3d3db028fe",
+   "bytes": 19952
+  },
+  {
+   "label": "Portfolio release candidate record (v0.1)",
+   "kind": "reported",
+   "private_sha256": "0bb7fcf9cf8ddd78c544be60f46b878d2f7dd1e02f6802cd4a8be2b64581fd41",
+   "bytes": 6762
+  },
+  {
+   "label": "Portfolio release checks (v0.1)",
+   "kind": "reported",
+   "private_sha256": "1959d8490543497c87cd4deb4828b0db60b6d4bb1408ed0bd396ada4db9a1709",
+   "bytes": 6562
+  },
+  {
+   "label": "Tempo regression suite — test output",
+   "kind": "executed",
+   "private_sha256": "9b86511701f251e36508b1a8d2a6f789e2802b4fa28a0bbd308070c1137b1136",
+   "bytes": 4503
+  },
+  {
+   "label": "Tempo v0.1 documentation (results section)",
+   "kind": "reported",
+   "private_sha256": "37719bb80a5cdd047f871a06542e54cce3597443a85e0397e883d2793a286dbd",
+   "bytes": 8560
+  }
+ ],
+ "excluded_from_public_edition": [
+  "Private project coordination record (internal status notes).",
+  "Full v0.1 run records, including model-authored text; the public edition uses the results table only.",
+  "Not needed: the same counts are computed from the results file.",
+  "Not needed: claim-level rows are summarised per category from the results file.",
+  "Raw model responses and briefings (never part of the snapshot).",
+  "AI-written negotiation rationales (paraphrased evaluator assessments are shown instead).",
+  "Branch names, commit ids and repository paths of the private evidence."
+ ]
+}

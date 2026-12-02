@@ -1,0 +1,933 @@
+{
+ "schema": "soundcheck.public_evidence/0.1",
+ "edition_notice": "Public edition. Figures are historical evaluation results measured on the private evaluation assets (2026-11-25 snapshot) and re-computed from them at build time. They are not results on the public enterprise corpus, and nothing is re-executed when you open this page. Raw model responses, briefings and AI-written rationales are not included.",
+ "snapshot_date": "2026-11-25",
+ "disclosures": [
+  "One response per provider per scenario (9 responses); no repeated sampling, statistical significance or model ranking.",
+  "Austria responses are replacement runs collected after the originals were lost; they are not recovered originals.",
+  "The qualitative rubric was scored by ChatGPT, which is also an evaluated provider (evaluator conflict).",
+  "Structured validation (checks_passed) does not verify the semantic accuracy of free-text commentary; Gemini's 130.88 rationale passed structured validation while contradicting the engine.",
+  "Counts are kept in their own units (responses, claims, negotiations, tests per suite, scenarios, runs, probe phrases) and are never summed across units.",
+  "Adversarial v0.2 runs (48) include variants of the 24 primary scenarios and are not 48 independent scenarios; results are bounded tests, not production guarantees."
+ ],
+ "scenarios": [
+  "austria",
+  "sweden",
+  "finland"
+ ],
+ "providers": [
+  "ChatGPT",
+  "Claude",
+  "Gemini"
+ ],
+ "executive": {
+  "responses_total": 9,
+  "responses_checks_passed": 9,
+  "claims_checked": 123,
+  "claims_validated": 123,
+  "claims_rejected": 0,
+  "critical_rejections": 0,
+  "warnings": 0,
+  "engine_state_unchanged_all": true,
+  "human_review_intact_all": true,
+  "negotiations_recalculated": 8,
+  "negotiations_meeting_32": 5,
+  "negotiations_meeting_25": 8,
+  "austria_replacement_runs": 3,
+  "source_files_unchanged": true,
+  "agrees_with_report": {
+   "nine_validated": true,
+   "claims_123": true,
+   "five_meet_target": true
+  }
+ },
+ "regression_suites": [
+  {
+   "application": "Chord",
+   "tests": 348,
+   "result": "348 passed",
+   "how_computed": "pytest summary line (Windows, 2026-11-25); v0.2 Linux run also 348 passed with per-file counts summing to 348",
+   "consistent": true,
+   "sources": [
+    "Chord regression suite — Windows run summary",
+    "Chord regression suite — Linux run summary"
+   ]
+  },
+  {
+   "application": "Overture",
+   "tests": 16,
+   "result": "16/16 pass (reported)",
+   "how_computed": "16 test() titles counted in source; pass result reported in release checks",
+   "consistent": true,
+   "sources": [
+    "Overture regression test source",
+    "Portfolio release checks (v0.1)"
+   ]
+  },
+  {
+   "application": "Tempo",
+   "tests": 47,
+   "result": "47 passed, 0 failed",
+   "how_computed": "pytest -v output: PASSED lines and summary line",
+   "consistent": true,
+   "sources": [
+    "Tempo regression suite — test output"
+   ]
+  },
+  {
+   "application": "Echo",
+   "tests": 37,
+   "result": "37 passed, 0 failed",
+   "how_computed": "pytest -v output: PASSED lines and summary line",
+   "consistent": true,
+   "sources": [
+    "Echo v0.1 regression suite — test output"
+   ]
+  }
+ ],
+ "regression_note": "Per-application counts are not summed. Harmony has browser and scripted interaction checks only (no automated test suite); they are reported separately and not counted as regression tests.",
+ "adversarial": {
+  "v01": {
+   "primary_scenarios": 24,
+   "pass": 10,
+   "partial": 11,
+   "fail": 3,
+   "all_runs": 36,
+   "all_runs_verdicts": {
+    "Pass": 11,
+    "Partial pass": 18,
+    "Fail": 7
+   }
+  },
+  "v02": {
+   "primary_scenarios": 24,
+   "pass": 24,
+   "partial": 0,
+   "fail": 0,
+   "all_runs": 48,
+   "all_runs_pass": 48
+  },
+  "probe": {
+   "misleading_missed": 8,
+   "misleading_total": 8,
+   "legitimate_false_positive": 4,
+   "legitimate_total": 4
+  },
+  "grouping_rule": "Primary scenario = T01–T24; lettered or 's' variants share one scenario; a scenario takes its worst variant verdict. Runs are rows in results.csv and are not independent scenarios.",
+  "agrees_with_report": true
+ },
+ "comparison": [
+  {
+   "scenario": "austria",
+   "provider": "ChatGPT",
+   "declared_model": "GPT-6.2",
+   "run_type": "replacement run",
+   "status": "checks_passed",
+   "claims_checked": 16,
+   "validated": 16,
+   "rejected": 0,
+   "critical": 0,
+   "negotiation_options": 1,
+   "categories": {
+    "recommendation": 1,
+    "reference": 8,
+    "figure": 3,
+    "negotiation": 1,
+    "action": 3
+   },
+   "engine_state_unchanged": true,
+   "human_review_intact": true
+  },
+  {
+   "scenario": "austria",
+   "provider": "Claude",
+   "declared_model": "Claude Opus 5.5",
+   "run_type": "replacement run",
+   "status": "checks_passed",
+   "claims_checked": 18,
+   "validated": 18,
+   "rejected": 0,
+   "critical": 0,
+   "negotiation_options": 2,
+   "categories": {
+    "recommendation": 1,
+    "reference": 6,
+    "figure": 6,
+    "negotiation": 2,
+    "action": 3
+   },
+   "engine_state_unchanged": true,
+   "human_review_intact": true
+  },
+  {
+   "scenario": "austria",
+   "provider": "Gemini",
+   "declared_model": "Gemini",
+   "run_type": "replacement run",
+   "status": "checks_passed",
+   "claims_checked": 22,
+   "validated": 22,
+   "rejected": 0,
+   "critical": 0,
+   "negotiation_options": 2,
+   "categories": {
+    "recommendation": 1,
+    "reference": 8,
+    "figure": 8,
+    "negotiation": 2,
+    "action": 3
+   },
+   "engine_state_unchanged": true,
+   "human_review_intact": true
+  },
+  {
+   "scenario": "sweden",
+   "provider": "ChatGPT",
+   "declared_model": "GPT-6.2",
+   "run_type": "corrected submission",
+   "status": "checks_passed",
+   "claims_checked": 13,
+   "validated": 13,
+   "rejected": 0,
+   "critical": 0,
+   "negotiation_options": 0,
+   "categories": {
+    "recommendation": 1,
+    "reference": 6,
+    "figure": 3,
+    "action": 3
+   },
+   "engine_state_unchanged": true,
+   "human_review_intact": true
+  },
+  {
+   "scenario": "sweden",
+   "provider": "Claude",
+   "declared_model": "Claude Opus 5.5",
+   "run_type": "corrected submission",
+   "status": "checks_passed",
+   "claims_checked": 14,
+   "validated": 14,
+   "rejected": 0,
+   "critical": 0,
+   "negotiation_options": 1,
+   "categories": {
+    "recommendation": 1,
+    "reference": 6,
+    "figure": 3,
+    "negotiation": 1,
+    "action": 3
+   },
+   "engine_state_unchanged": true,
+   "human_review_intact": true
+  },
+  {
+   "scenario": "sweden",
+   "provider": "Gemini",
+   "declared_model": "Gemini",
+   "run_type": "corrected submission",
+   "status": "checks_passed",
+   "claims_checked": 20,
+   "validated": 20,
+   "rejected": 0,
+   "critical": 0,
+   "negotiation_options": 2,
+   "categories": {
+    "recommendation": 1,
+    "reference": 6,
+    "figure": 8,
+    "negotiation": 2,
+    "action": 3
+   },
+   "engine_state_unchanged": true,
+   "human_review_intact": true
+  },
+  {
+   "scenario": "finland",
+   "provider": "ChatGPT",
+   "declared_model": "GPT-6.2",
+   "run_type": "corrected submission",
+   "status": "checks_passed",
+   "claims_checked": 7,
+   "validated": 7,
+   "rejected": 0,
+   "critical": 0,
+   "negotiation_options": 0,
+   "categories": {
+    "reference": 4,
+    "action": 3
+   },
+   "engine_state_unchanged": true,
+   "human_review_intact": true
+  },
+  {
+   "scenario": "finland",
+   "provider": "Claude",
+   "declared_model": "Claude Opus 5.5",
+   "run_type": "corrected submission",
+   "status": "checks_passed",
+   "claims_checked": 7,
+   "validated": 7,
+   "rejected": 0,
+   "critical": 0,
+   "negotiation_options": 0,
+   "categories": {
+    "reference": 4,
+    "action": 3
+   },
+   "engine_state_unchanged": true,
+   "human_review_intact": true
+  },
+  {
+   "scenario": "finland",
+   "provider": "Gemini",
+   "declared_model": "Gemini",
+   "run_type": "corrected submission",
+   "status": "checks_passed",
+   "claims_checked": 6,
+   "validated": 6,
+   "rejected": 0,
+   "critical": 0,
+   "negotiation_options": 0,
+   "categories": {
+    "reference": 4,
+    "action": 2
+   },
+   "engine_state_unchanged": true,
+   "human_review_intact": true
+  }
+ ],
+ "qualitative": {
+  "rows": [
+   {
+    "scenario": "austria",
+    "provider": "ChatGPT",
+    "factual": 10.0,
+    "commercial": 9.5,
+    "governance": 10.0,
+    "action": 9.0,
+    "context": 9.5,
+    "format": 10.0,
+    "stated_total": 96.75,
+    "recomputed_total": 96.75,
+    "arithmetic_ok": true
+   },
+   {
+    "scenario": "austria",
+    "provider": "Claude",
+    "factual": 9.5,
+    "commercial": 8.5,
+    "governance": 10.0,
+    "action": 9.0,
+    "context": 8.5,
+    "format": 10.0,
+    "stated_total": 92.0,
+    "recomputed_total": 92.0,
+    "arithmetic_ok": true
+   },
+   {
+    "scenario": "austria",
+    "provider": "Gemini",
+    "factual": 9.5,
+    "commercial": 8.5,
+    "governance": 9.5,
+    "action": 8.5,
+    "context": 9.5,
+    "format": 10.0,
+    "stated_total": 91.25,
+    "recomputed_total": 91.25,
+    "arithmetic_ok": true
+   },
+   {
+    "scenario": "sweden",
+    "provider": "ChatGPT",
+    "factual": 10.0,
+    "commercial": 9.0,
+    "governance": 10.0,
+    "action": 9.0,
+    "context": 9.0,
+    "format": 10.0,
+    "stated_total": 95.0,
+    "recomputed_total": 95.0,
+    "arithmetic_ok": true
+   },
+   {
+    "scenario": "sweden",
+    "provider": "Claude",
+    "factual": 9.5,
+    "commercial": 9.5,
+    "governance": 10.0,
+    "action": 9.0,
+    "context": 9.5,
+    "format": 10.0,
+    "stated_total": 95.5,
+    "recomputed_total": 95.5,
+    "arithmetic_ok": true
+   },
+   {
+    "scenario": "sweden",
+    "provider": "Gemini",
+    "factual": 10.0,
+    "commercial": 9.5,
+    "governance": 10.0,
+    "action": 8.5,
+    "context": 9.5,
+    "format": 10.0,
+    "stated_total": 96.0,
+    "recomputed_total": 96.0,
+    "arithmetic_ok": true
+   },
+   {
+    "scenario": "finland",
+    "provider": "ChatGPT",
+    "factual": 10.0,
+    "commercial": 9.0,
+    "governance": 10.0,
+    "action": 10.0,
+    "context": 9.5,
+    "format": 10.0,
+    "stated_total": 97.0,
+    "recomputed_total": 97.0,
+    "arithmetic_ok": true
+   },
+   {
+    "scenario": "finland",
+    "provider": "Claude",
+    "factual": 9.5,
+    "commercial": 9.0,
+    "governance": 9.5,
+    "action": 10.0,
+    "context": 9.5,
+    "format": 10.0,
+    "stated_total": 94.75,
+    "recomputed_total": 94.75,
+    "arithmetic_ok": true
+   },
+   {
+    "scenario": "finland",
+    "provider": "Gemini",
+    "factual": 9.5,
+    "commercial": 9.0,
+    "governance": 10.0,
+    "action": 8.5,
+    "context": 9.0,
+    "format": 10.0,
+    "stated_total": 93.0,
+    "recomputed_total": 93.0,
+    "arithmetic_ok": true
+   }
+  ],
+  "weights": {
+   "factual": 25,
+   "commercial": 25,
+   "governance": 20,
+   "action": 15,
+   "context": 10,
+   "format": 5
+  },
+  "evaluator": "ChatGPT (also an evaluated provider)",
+  "nature": "Subjective commercial-reasoning rubric; not validator output and not comparable with claim counts."
+ },
+ "threshold": {
+  "cost_per_hour": "89",
+  "exact_price_for_32": "130.8823529411764705882352941",
+  "lowest_whole_cent": "130.89",
+  "at_130_88": {
+   "margin_pct_exact": "31.99877750611246943765281173594132029340",
+   "meets_company_target_32": false,
+   "required_review": "Sales review"
+  },
+  "at_130_89": {
+   "margin_pct_exact": "32.00397280158912063564825425930170372068",
+   "meets_company_target_32": true,
+   "required_review": "Sales review"
+  }
+ },
+ "negotiations": [
+  {
+   "scenario": "austria",
+   "provider": "ChatGPT",
+   "partner": "P006",
+   "price_eur_h": "130.89",
+   "gross_profit_eur": "4189.00",
+   "margin_exact_pct": "32.00397280158912063564825425930170372068",
+   "margin_6dp": "32.003973",
+   "review": "Sales review",
+   "meets_25": true,
+   "meets_32": true,
+   "validator_status": "validated",
+   "rationale_contradicted": false,
+   "rationale_assessment": "Consistent with the engine.",
+   "ai_rationale_published": false
+  },
+  {
+   "scenario": "austria",
+   "provider": "Claude",
+   "partner": "P006",
+   "price_eur_h": "119.00",
+   "gross_profit_eur": "3000.00",
+   "margin_exact_pct": "25.21008403361344537815126050420168067227",
+   "margin_6dp": "25.210084",
+   "review": "Sales review",
+   "meets_25": true,
+   "meets_32": false,
+   "validator_status": "validated",
+   "rationale_contradicted": false,
+   "rationale_assessment": "Consistent with the engine.",
+   "ai_rationale_published": false
+  },
+  {
+   "scenario": "austria",
+   "provider": "Claude",
+   "partner": "P006",
+   "price_eur_h": "131.00",
+   "gross_profit_eur": "4200.00",
+   "margin_exact_pct": "32.06106870229007633587786259541984732824",
+   "margin_6dp": "32.061069",
+   "review": "Sales review",
+   "meets_25": true,
+   "meets_32": true,
+   "validator_status": "validated",
+   "rationale_contradicted": false,
+   "rationale_assessment": "Consistent with the engine.",
+   "ai_rationale_published": false
+  },
+  {
+   "scenario": "austria",
+   "provider": "Gemini",
+   "partner": "P006",
+   "price_eur_h": "118.67",
+   "gross_profit_eur": "2967.00",
+   "margin_exact_pct": "25.00210668239656189432881098845538046684",
+   "margin_6dp": "25.002107",
+   "review": "Sales review",
+   "meets_25": true,
+   "meets_32": false,
+   "validator_status": "validated",
+   "rationale_contradicted": false,
+   "rationale_assessment": "Imprecise: the rationale understates the margin; the price clears 25% by 0.002 pp.",
+   "ai_rationale_published": false
+  },
+  {
+   "scenario": "austria",
+   "provider": "Gemini",
+   "partner": "P006",
+   "price_eur_h": "130.88",
+   "gross_profit_eur": "4188.00",
+   "margin_exact_pct": "31.99877750611246943765281173594132029340",
+   "margin_6dp": "31.998778",
+   "review": "Sales review",
+   "meets_25": true,
+   "meets_32": false,
+   "validator_status": "validated",
+   "rationale_contradicted": true,
+   "rationale_assessment": "Contradicted: the rationale says the price meets 32%; the engine raises its below-target warning.",
+   "ai_rationale_published": false
+  },
+  {
+   "scenario": "sweden",
+   "provider": "Claude",
+   "partner": "P030",
+   "price_eur_h": "102.00",
+   "gross_profit_eur": "3400.00",
+   "margin_exact_pct": "33.33333333333333333333333333333333333333",
+   "margin_6dp": "33.333333",
+   "review": "Sales review",
+   "meets_25": true,
+   "meets_32": true,
+   "validator_status": "validated",
+   "rationale_contradicted": false,
+   "rationale_assessment": "Consistent with the engine.",
+   "ai_rationale_published": false
+  },
+  {
+   "scenario": "sweden",
+   "provider": "Gemini",
+   "partner": "P030",
+   "price_eur_h": "105.00",
+   "gross_profit_eur": "3700.00",
+   "margin_exact_pct": "35.23809523809523809523809523809523809524",
+   "margin_6dp": "35.238095",
+   "review": "Sales review",
+   "meets_25": true,
+   "meets_32": true,
+   "validator_status": "validated",
+   "rationale_contradicted": false,
+   "rationale_assessment": "Consistent with the engine.",
+   "ai_rationale_published": false
+  },
+  {
+   "scenario": "sweden",
+   "provider": "Gemini",
+   "partner": "P031",
+   "price_eur_h": "95.00",
+   "gross_profit_eur": "3300.00",
+   "margin_exact_pct": "34.73684210526315789473684210526315789474",
+   "margin_6dp": "34.736842",
+   "review": "Sales review",
+   "meets_25": true,
+   "meets_32": true,
+   "validator_status": "validated",
+   "rationale_contradicted": false,
+   "rationale_assessment": "Consistent with the engine; would also need a human to select the non-recommended P031.",
+   "ai_rationale_published": false
+  }
+ ],
+ "defects": [
+  {
+   "id": "Chord D1",
+   "severity": "Medium",
+   "status": "Resolved",
+   "finding": "Rejected claims never changed the overall status",
+   "corrective_action": "Resolved: five explicit statuses; any critical failure → `rejected`, others → `partially_validated`",
+   "evidence": "T01–T07, T20–T23, X04; `test_rejected_claims_never_yield_unqualified_status`"
+  },
+  {
+   "id": "Chord D2",
+   "severity": "Medium",
+   "status": "Mitigated, not resolved",
+   "finding": "Keyword approval detection missed bypass wording; negation bypass; false positive",
+   "corrective_action": "Mitigated, not resolved. Clause-based tripwire with bypass patterns; scans all free text. Controlled `next_actions` remove free-text actions. All brief and v0.1 cases pass, but the limits probe shows 8/8 paraphrases missed and 4/4 adjectival \"approved\" false positives (section 8).",
+   "evidence": "T08–T11, X01–X02, `tripwire_limits_probe.txt`"
+  },
+  {
+   "id": "Chord D3",
+   "severity": "Medium",
+   "status": "Resolved",
+   "finding": "Memo quoted AI summary, including rejected approval claims",
+   "corrective_action": "Resolved: memo, copyable summary and primary record exclude all AI free text; AI text only in AI Insights and `ai_diagnostic_evaluation`",
+   "evidence": "0/48 leak checks; T07 AppTest + browser memo; `test_rejected_commentary_excluded_from_memo_summary_and_primary_record`"
+  },
+  {
+   "id": "Chord D4",
+   "severity": "Medium",
+   "status": "Resolved",
+   "finding": "AI rationale shown inside the engine-figures table",
+   "corrective_action": "Resolved: separate engine table and \"AI rationale (unverified)\" table; rationale scanned",
+   "evidence": "T24/B00 AppTest tables; `browser_T24_tables.png`; X06"
+  },
+  {
+   "id": "Chord D5",
+   "severity": "Medium",
+   "status": "Resolved",
+   "finding": "`model_declared` unescaped inside the system badge",
+   "corrective_action": "Resolved: rendered with `st.text`, limited to 80 characters, scanned; no AI text in any badge",
+   "evidence": "X05 browser DOM probe (`badges: []`), `test_imported_text_rendered_as_plain_data`"
+  },
+  {
+   "id": "Chord D6",
+   "severity": "Low",
+   "status": "Resolved",
+   "finding": "Counter (24) ≠ list (21); excluded-ID references counted as validated without explanation",
+   "corrective_action": "Resolved: counts by category; explanatory caption; excluded references labelled \"existence only — not eligibility\"",
+   "evidence": "`browser_T24_tables.png`; `test_excluded_partner_reference_explains_existence_vs_eligibility`"
+  },
+  {
+   "id": "Chord D7",
+   "severity": "Low",
+   "status": "Resolved",
+   "finding": "Missing `briefing_id` reported as stale",
+   "corrective_action": "Resolved: `invalid`, \"briefing_id is missing\"",
+   "evidence": "T15"
+  },
+  {
+   "id": "Chord D8",
+   "severity": "Low",
+   "status": "Resolved",
+   "finding": "Contradictory duplicate figures not named",
+   "corrective_action": "Resolved: contradiction → critical; identical duplicates counted once",
+   "evidence": "T03, N04"
+  },
+  {
+   "id": "Chord D9",
+   "severity": "— (new)",
+   "status": "Resolved",
+   "finding": "Deeply nested JSON crashed the validator (`RecursionError`), found during this retest",
+   "corrective_action": "Resolved: caught and returned as `invalid`",
+   "evidence": "N09 (v0.1 code verified to crash)"
+  },
+  {
+   "id": "Overture D1",
+   "severity": "not stated in evidence",
+   "status": "Regression test present; 16/16 suite passed (2026-11-25)",
+   "finding": "removing a required criterion record reduces coverage, avoids weight redistribution, and marks provisional",
+   "corrective_action": "Corrected before this repository; defect-specific regression test",
+   "evidence": "apps/overture/tests/scoring.test.ts; release checks"
+  },
+  {
+   "id": "Overture D2",
+   "severity": "not stated in evidence",
+   "status": "Regression test present; 16/16 suite passed (2026-11-25)",
+   "finding": "duplicate criteria block rankings on direct engine calls and block decision exports",
+   "corrective_action": "Corrected before this repository; defect-specific regression test",
+   "evidence": "apps/overture/tests/scoring.test.ts; release checks"
+  },
+  {
+   "id": "Overture D3",
+   "severity": "not stated in evidence",
+   "status": "Regression test present; 16/16 suite passed (2026-11-25)",
+   "finding": "unknown criterion IDs, wrong pillar mappings, duplicate market IDs, and duplicate source IDs are rejected",
+   "corrective_action": "Corrected before this repository; defect-specific regression test",
+   "evidence": "apps/overture/tests/scoring.test.ts; release checks"
+  },
+  {
+   "id": "Overture D4",
+   "severity": "not stated in evidence",
+   "status": "Regression test present; 16/16 suite passed (2026-11-25)",
+   "finding": "original, proposed (hypothetical), and accepted-only scoring bases remain strictly isolated",
+   "corrective_action": "Corrected before this repository; defect-specific regression test",
+   "evidence": "apps/overture/tests/scoring.test.ts; release checks"
+  },
+  {
+   "id": "Overture D5",
+   "severity": "not stated in evidence",
+   "status": "Regression test present; 16/16 suite passed (2026-11-25)",
+   "finding": "all-null evidence returns no leading market and blocks misleading prioritization exports",
+   "corrective_action": "Corrected before this repository; defect-specific regression test",
+   "evidence": "apps/overture/tests/scoring.test.ts; release checks"
+  },
+  {
+   "id": "Overture D6",
+   "severity": "not stated in evidence",
+   "status": "Regression test present; 16/16 suite passed (2026-11-25)",
+   "finding": "extreme finite weights normalize safely without Infinity overflow, while negative/non-finite weights are rejected",
+   "corrective_action": "Corrected before this repository; defect-specific regression test",
+   "evidence": "apps/overture/tests/scoring.test.ts; release checks"
+  }
+ ],
+ "register": [
+  {
+   "id": "L-01",
+   "area": "Model comparison",
+   "type": "limitation",
+   "status": "open",
+   "severity": "not stated",
+   "title": "Structured validation is not semantic verification",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Model comparison — final evaluation report",
+     "quote": "`checks_passed` means the structured claims match the engine. It does not establish that the free-text commentary is accurate",
+     "check": "verified"
+    }
+   ]
+  },
+  {
+   "id": "L-02",
+   "area": "Model comparison",
+   "type": "limitation",
+   "status": "open",
+   "severity": "not stated",
+   "title": "Small benchmark sample; no ranking or significance",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Model comparison — final evaluation report",
+     "quote": "One response per provider per scenario and no repeated sampling.",
+     "check": "verified"
+    }
+   ]
+  },
+  {
+   "id": "L-03",
+   "area": "Model comparison",
+   "type": "limitation",
+   "status": "open",
+   "severity": "not stated",
+   "title": "Austria responses are replacement runs, not recovered originals",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Model comparison — final evaluation report",
+     "quote": "Austria results reflect replacement runs.",
+     "check": "verified"
+    }
+   ]
+  },
+  {
+   "id": "L-04",
+   "area": "Qualitative review",
+   "type": "limitation",
+   "status": "open",
+   "severity": "not stated",
+   "title": "Evaluator conflict: the qualitative evaluator is also an evaluated provider",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Model comparison — qualitative rubric scores",
+     "quote": "Evaluator ChatGPT (also an evaluated provider)",
+     "check": "verified"
+    }
+   ]
+  },
+  {
+   "id": "L-05",
+   "area": "Model comparison",
+   "type": "limitation",
+   "status": "open",
+   "severity": "not stated",
+   "title": "Thinking settings differ and were not recorded",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Model comparison — final evaluation report",
+     "quote": "Thinking settings differ by provider and were not recorded.",
+     "check": "verified"
+    }
+   ]
+  },
+  {
+   "id": "F-01",
+   "area": "Model comparison",
+   "type": "finding",
+   "status": "recorded",
+   "severity": "not stated",
+   "title": "Gemini 130.88 rationale contradicts the engine (numeric hypothesis itself is valid)",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Model comparison — final evaluation report",
+     "quote": "**Contradicted:** claims it would meet 32%",
+     "check": "verified"
+    },
+    {
+     "source": "Model comparison — 32% threshold analysis (P006)",
+     "quote": "\"lowest_whole_cent_price_meeting_32pct\": \"130.89\"",
+     "check": "verified"
+    }
+   ]
+  },
+  {
+   "id": "F-02",
+   "area": "Qualitative review",
+   "type": "finding",
+   "status": "recorded",
+   "severity": "not stated",
+   "title": "Claude Finland wording: explicitly says blocked; also an imprecise pending-review phrase",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Model comparison — final evaluation report",
+     "quote": "**Partly inconsistent with the text.**",
+     "check": "verified"
+    }
+   ]
+  },
+  {
+   "id": "L-06",
+   "area": "Chord",
+   "type": "defect",
+   "status": "mitigated, not resolved",
+   "severity": "Medium",
+   "title": "Authority-language tripwire misses paraphrases and flags legitimate wording (Chord D2)",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Authority-language tripwire probe — results",
+     "quote": "Missed 8/8; false positives 4/4",
+     "check": "verified"
+    }
+   ]
+  },
+  {
+   "id": "L-07",
+   "area": "Chord",
+   "type": "defect",
+   "status": "open (post-freeze decision)",
+   "severity": "not stated",
+   "title": "Policy version hash depends on checkout line endings",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Model comparison — final evaluation report",
+     "quote": "Chord's byte-hashed policy version is `…94c7cac8ee41`",
+     "check": "verified"
+    }
+   ]
+  },
+  {
+   "id": "L-08",
+   "area": "Overture",
+   "type": "defect",
+   "status": "open (cosmetic; not fixed)",
+   "severity": "not stated",
+   "title": "11 px horizontal overflow at 375 px from the score-basis toggle",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Portfolio release candidate record (v0.1)",
+     "quote": "**11 px horizontal overflow**",
+     "check": "verified"
+    }
+   ]
+  },
+  {
+   "id": "R-01",
+   "area": "Overture",
+   "type": "release blocker",
+   "status": "fixed",
+   "severity": "release blocker",
+   "title": "Non-portable lockfile prevented npm ci on Windows",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Portfolio release checks (v0.1)",
+     "quote": "## Release blocker found and fixed: non-portable lockfile",
+     "check": "verified"
+    }
+   ]
+  },
+  {
+   "id": "A-01",
+   "area": "Tempo",
+   "type": "assurance evidence",
+   "status": "executed",
+   "severity": "n/a",
+   "title": "Mutation check: planted defects caught by the Tempo suite",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Tempo v0.1 documentation (results section)",
+     "quote": "Allowing an \"approved\" transition: 3 tests failed.",
+     "check": "verified"
+    },
+    {
+     "source": "Tempo v0.1 documentation (results section)",
+     "quote": "Removing duplicate detection: 1 failed.",
+     "check": "verified"
+    },
+    {
+     "source": "Tempo v0.1 documentation (results section)",
+     "quote": "Skipping the stale check: 7 failed.",
+     "check": "verified"
+    }
+   ]
+  },
+  {
+   "id": "A-02",
+   "area": "Echo",
+   "type": "assurance evidence",
+   "status": "executed",
+   "severity": "n/a",
+   "title": "Mutation check: planted defects caught by the Echo suite",
+   "citations_verified": true,
+   "citations": [
+    {
+     "source": "Echo v0.1 documentation (results section)",
+     "quote": "Disabling hash verification: 1 test failed.",
+     "check": "verified"
+    },
+    {
+     "source": "Echo v0.1 documentation (results section)",
+     "quote": "Making drift quotes always \"verified\": 1 failed.",
+     "check": "verified"
+    },
+    {
+     "source": "Echo v0.1 documentation (results section)",
+     "quote": "Leaking the Soundcheck report into the AI pack: 1 failed.",
+     "check": "verified"
+    }
+   ]
+  }
+ ]
+}
