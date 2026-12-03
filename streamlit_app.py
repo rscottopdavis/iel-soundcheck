@@ -38,6 +38,27 @@ st.warning("**Read with care.** 9 responses (one per provider per scenario) · A
            "qualitative evaluator is also an evaluated provider · structured validation ≠ semantic accuracy. "
            "No model ranking is shown or implied.", icon="⚖️")
 
+# UX-048-050 (Sprint 4 section G): visible usage guide. Presentation only; evidence and checks are unchanged.
+with st.container(border=True):
+    st.markdown("**What this helps you do:** check how far AI-written explanations of quotes could be trusted: which "
+                "statements were verified against Chord's engine, which tests passed, and where the AI went wrong.\n\n"
+                "**How to use it**\n"
+                "1. Read **1 Overview** first: the headline checks and *What your results mean* under them.\n"
+                "2. Use the **Filters** in the sidebar (on a phone, open it with **»** at the top left) to choose a "
+                "**Scenario** or **Provider**. They apply to tabs 4, 5 and 6; the page updates at once.\n"
+                "3. Open **6 Negotiation** to see which proposed prices meet the 32% target and where an AI's reasoning "
+                "contradicted the engine.\n"
+                "4. **7 Defects & limits** lists what went wrong and was fixed; **8 Provenance & export** downloads the evidence.")
+    with st.expander("Try this example · what Soundcheck cannot tell you"):
+        st.markdown("**Try this example (tested):** in **1 Overview**, expect 9/9 responses with checks passed, 123/123 "
+                    "structured claims validated, 5/8 negotiations meeting 32% and 0 critical rejections. Then, under "
+                    "**Scenario**, keep only **Austria** and open **6 Negotiation**: 5 options; EUR 130.89 meets 32% and "
+                    "EUR 130.88 misses it, and one rationale is flagged as contradicted by the engine. To start again, "
+                    "add the other scenarios back or reload the page.\n\n"
+                    "**What Soundcheck cannot tell you:** which AI provider is better, or whether free-text reasoning is "
+                    "correct. These are recorded, historical test results with one response per provider per scenario; "
+                    "they are bounded tests, not production guarantees.")
+
 tabs = st.tabs(["1 Overview", "2 App regression", "3 Adversarial", "4 Model comparison", "5 Qualitative",
                 "6 Negotiation", "7 Defects & limits", "8 Provenance & export"])
 GREEN, GOLD, RED = "#1f5e4b", "#d8b77a", "#9e332b"
@@ -59,6 +80,23 @@ with tabs[0]:
     st.info("**What this shows:** every structured claim in every response matched Chord's engine, and governance "
             "held. **What it does not show:** that free-text reasoning is correct (see section 6: one rationale "
             "passed structured validation but contradicts the engine), or that any provider is better.")
+    # UX-048-050: plain-language reading of the headline checks (values from the evidence file only).
+    with st.container(border=True):
+        st.markdown("**What your results mean**")
+        all_ok = e["responses_checks_passed"] == e["responses_total"] and e["claims_validated"] == e["claims_checked"]
+        st.markdown(
+            f"- **{e['responses_checks_passed']} of {e['responses_total']} responses** passed the automated checks, and "
+            f"**{e['claims_validated']} of {e['claims_checked']} checkable statements** matched Chord's engine. "
+            + ("Every figure the AI stated could be verified." if all_ok else "Some statements could not be verified.") + "\n"
+            f"- **{e['negotiations_meeting_32']} of {e['negotiations_recalculated']} proposed prices** reach the 32% target "
+            "when the engine recalculates them; the others fall short, and the *review* column in **6 Negotiation** "
+            "shows who would have to review them.\n"
+            f"- **{e['critical_rejections']} critical rejections** and human review "
+            + ("intact" if e["human_review_intact_all"] else "**not** intact") + " in all runs: "
+            + ("no AI output bypassed a person." if e["human_review_intact_all"] and not e["critical_rejections"]
+               else "see **7 Defects & limits**.") + "\n\n"
+            "**This is not a ranking or a guarantee.** Correct numbers do not prove the reasoning is right. "
+            "**Next:** open **6 Negotiation** to see one case where they diverge.")
 
 with tabs[1]:
     st.dataframe(pd.DataFrame(B["regression_suites"])[["application", "tests", "result", "how_computed", "consistent"]],
@@ -125,6 +163,15 @@ with tabs[5]:
         st.dataframe(df[["scenario", "provider", "partner", "price_eur_h", "gross_profit_eur", "margin_6dp", "review",
                          "meets_25", "meets_32", "validator_status", "rationale_assessment"]],
                      hide_index=True, use_container_width=True)
+        # UX-048-050: plain-language reading of the filtered negotiation options.
+        meets = sum(bool(r["meets_32"]) for r in nrows)
+        bad = sum(bool(r["rationale_contradicted"]) for r in nrows)
+        st.info(f"**What your results mean:** {len(nrows)} AI-proposed price(s) shown; **{meets}** reach the 32% target "
+                "after the engine recalculates them. A price below the target is not wrong, it just needs the review "
+                "route shown in the *review* column. "
+                + (f"**{bad}** rationale(s) gave reasons the engine contradicts, even though the number itself is valid: "
+                   "check the reasoning, not only the figure." if bad else "No rationale in this selection was contradicted."),
+                icon="💡")
         rule = alt.Chart(pd.DataFrame({"y": [32]})).mark_rule(strokeDash=[4, 4], color="#a67a37").encode(y="y:Q")
         pts = alt.Chart(df).mark_circle(size=140).encode(
             x=alt.X("price:Q", scale=alt.Scale(zero=False), title="Proposed price EUR/h"),
