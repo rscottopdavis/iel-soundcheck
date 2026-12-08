@@ -132,18 +132,99 @@ def test_app_renders_all_sections_with_network_disabled(monkeypatch):
     monkeypatch.setattr(socket.socket, "connect", refuse)
     at = AppTest.from_file(str(PKG / "streamlit_app.py"), default_timeout=60).run()
     assert not at.exception
-    assert len(at.tabs) == 8
+    assert at.radio[0].label == "Workspace" and at.radio[0].value == "Guided example"
+    at.radio[0].set_value("Full dashboard").run()
+    topics = at.selectbox[0].options
+    assert len(topics) == 8
+    for topic in topics:
+        at.selectbox[0].set_value(topic).run()
+        assert not at.exception, topic
+        assert not [e for e in at.error if "Evidence check failed" in str(e.value)], topic
+    at.selectbox[0].set_value("Evaluation overview").run()
     assert any("9/9" in str(mt.value) for mt in at.metric)
-    assert not [e for e in at.error if "Evidence check failed" in str(e.value)]
+    at.selectbox[0].set_value("Sources and downloads").run()
+    assert [d.label for d in at.get("download_button")] == ["Download executive summary (Markdown)",
+                                                            "Download evidence (JSON)"]
     assert attempts == []
 
 
-def test_two_sessions_are_independent():
+def _dashboard(topic):
     from streamlit.testing.v1 import AppTest
-    a = AppTest.from_file(str(PKG / "streamlit_app.py"), default_timeout=60).run()
-    b = AppTest.from_file(str(PKG / "streamlit_app.py"), default_timeout=60).run()
-    a.sidebar.multiselect[0].set_value(["austria"]).run()
-    assert a.sidebar.multiselect[0].value == ["austria"]
-    assert b.sidebar.multiselect[0].value == ["austria", "sweden", "finland"]
+    at = AppTest.from_file(str(PKG / "streamlit_app.py"), default_timeout=60).run()
+    at.radio[0].set_value("Full dashboard").run()
+    at.selectbox[0].set_value(topic).run()
+    return at
+
+
+def test_two_sessions_are_independent():
+    a, b = _dashboard("Model comparison"), _dashboard("Model comparison")
+    a.multiselect[0].set_value(["austria"]).run()
+    assert a.multiselect[0].value == ["austria"]
+    assert b.multiselect[0].value == ["austria", "sweden", "finland"]
     b.run()
-    assert b.sidebar.multiselect[0].value == ["austria", "sweden", "finland"]
+    assert b.multiselect[0].value == ["austria", "sweden", "finland"]
+
+
+def test_filters_shown_only_where_relevant():
+    assert len(_dashboard("Negotiation prices").multiselect) == 2
+    assert len(_dashboard("Application tests").multiselect) == 0
+
+
+def _guided():
+    from streamlit.testing.v1 import AppTest
+    return AppTest.from_file(str(PKG / "streamlit_app.py"), default_timeout=60).run()
+
+
+def test_guided_threshold_130_88_misses_and_130_89_meets():
+    at = _guided()  # Austria, Gemini, highest proposal first: EUR 130.88 with P006
+    [b for b in at.button if b.label == "Check this proposal"][0].click().run()
+    assert any("Target missed" in str(m.value) for m in at.markdown)
+    assert any("contradicted the engine" in str(e.value) for e in at.error)
+    at.slider[0].set_value(130.89).run()
+    assert any("32.00397% margin" in str(m.value) and "target met" in str(m.value) for m in at.markdown)
+    at.slider[0].set_value(130.88).run()
+    assert any("31.99878% margin" in str(m.value) and "displayed as 32.00%" in str(m.value)
+               and "target missed" in str(m.value) for m in at.markdown)
+
+
+def test_guided_covers_three_models_and_three_requests_and_keeps_judgment_separate():
+    at = _guided()
+    at.selectbox[0].set_value("What did each model say about the request?").run()
+    assert at.selectbox[1].options == ["Austria", "Sweden", "Finland"]
+    assert at.radio[1].options == ["Gemini", "ChatGPT", "Claude"]
+    for market in ("Austria", "Sweden", "Finland"):
+        for provider in ("Gemini", "ChatGPT", "Claude"):
+            at.selectbox[1].set_value(market).run()
+            at.radio[1].set_value(provider).run()
+            assert not at.exception
+            assert any("structured claims passed" in str(m.value) for m in at.markdown), (market, provider)
+            assert any("Explanation quality (separate judgment)" in str(m.value) for m in at.markdown)
+    assert any("no eligible partner" in str(i.value) for i in at.info)  # Finland: missing negotiation evidence
+
+
+def test_wording_probe_is_separate_from_model_comparison():
+    at = _guided()
+    at.selectbox[0].set_value("Did passing the tests catch misleading wording?").run()
+    assert len(at.radio) == 2 and at.radio[1].label == "Which evidence would you inspect?"
+    assert any("kept apart from the model comparison" in str(c.value) for c in at.caption)
+
+
+def test_drill_into_evidence_and_back_restores_the_guided_choice():
+    at = _guided()
+    at.selectbox[0].set_value("What did each model say about the request?").run()
+    at.selectbox[1].set_value("Sweden").run()
+    at.radio[1].set_value("Claude").run()
+    [b for b in at.button if b.label == "Check this proposal"][0].click().run()
+    [b for b in at.button if b.label == "Explore the evidence: Model comparison"][0].click().run()
+    assert at.radio[0].value == "Full dashboard" and at.selectbox[0].value == "Model comparison"
+    [b for b in at.button if b.label == "← Back to the guided example"][0].click().run()
+    assert at.radio[0].value == "Guided example"
+    assert (at.selectbox[0].value, at.selectbox[1].value, at.radio[1].value) == (
+        "What did each model say about the request?", "Sweden", "Claude")
+    assert any("Target met" in str(m.value) for m in at.markdown)  # the checked proposal is still open
+
+
+def test_portfolio_return_link_and_chord_positioning():
+    app = (PKG / "streamlit_app.py").read_text(encoding="utf-8")
+    assert 'PORTFOLIO = "https://scottdavis.de/iel-portfolio/"' in app and 'target="_top"' in app
+    assert "Supporting evidence for Chord" in app
