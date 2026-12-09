@@ -134,7 +134,8 @@ def guided() -> None:
             if st.button("Check this proposal") or ss.get("reviewed_offer") == current:
                 ss["reviewed_offer"] = current
                 finding("Target met" if row["meets_32"] else "Target missed",
-                        f"The engine calculated {row['margin_6dp']}% gross margin. The required next step was "
+                        f"At €{row['price_eur_h']}/hour with {row['partner']}, the engine calculated "
+                        f"{row['margin_6dp']}% gross margin against the 32% target. The required next step was "
                         f"{row['review']}.")
                 st.markdown(f"**Assessment from the evaluation report:** {row['rationale_assessment']}")
                 if row["rationale_contradicted"]:
