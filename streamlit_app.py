@@ -92,6 +92,37 @@ def guided() -> None:
              "fictional customer requests (Austria, Sweden, Finland). Chord checked the facts in their answers against "
              "its quote records: that is **numeric validation**. A separate human-style review judged what the models "
              "said those facts meant: that is **explanation quality**. The two answer different questions.")
+    # A recorded contradiction, not an invented model response. Keep the evidence file read-only.
+    failures = [row for row in V.negotiations(B) if row["rationale_contradicted"]]
+    if failures:
+        with st.container(border=True):
+            st.markdown("### Start here: would you trust this pricing recommendation?")
+            case = failures[0]
+            st.write(f"A salesperson is reviewing a fictional {case['scenario'].title()} quote. "
+                     f"{case['provider']} proposed €{case['price_eur_h']} per hour. The evaluation reports "
+                     "that its explanation claimed the price met the 32% margin target.")
+            st.caption("Recorded evaluation summary, not a quotation from the model. Austria replacement run.")
+            choice = st.radio("What would you do before relying on that claim?",
+                              ["Accept the explanation because the automated checks passed",
+                               "Recalculate the margin and check the approval route"],
+                              index=None, key="failure_first_choice")
+            if choice is not None:
+                if choice.startswith("Recalculate"):
+                    st.success("Correct approach: independently verify both the numbers and the explanation.")
+                else:
+                    st.warning("Passing structured checks does not establish that the explanation is correct.")
+                cols = st.columns(2)
+                cols[0].metric("Required target", "32%")
+                cols[1].metric("Recorded exact margin", f"{case['margin_6dp']}%")
+                st.write(f"**Engine finding:** {case['rationale_assessment']}")
+                st.write(f"**Business response:** {case['review']} remains required. A below-target offer may "
+                         "still be considered; do not describe it as meeting the target. No customer loss or "
+                         "real approval was observed in this fictional evaluation.")
+                st.info("The control is architectural: the model cannot approve or change the quote. "
+                        "A person reviews the engine result and the explanation.")
+                st.button("Inspect recorded negotiation evidence", key="failure_first_evidence",
+                          on_click=_open_topic, args=("Negotiation prices",))
+    st.markdown("### Explore another part of the evaluation")
     track = st.selectbox("Choose a question", TRACKS, key="g_track")
     if track != TRACKS[2]:
         market = "Austria" if track == TRACKS[0] else st.selectbox("Customer request", list(MARKETS), key="g_market")
@@ -228,7 +259,7 @@ def t_overview(sc, pv) -> None:
         st.markdown(
             f"- **{e['responses_checks_passed']} of {e['responses_total']} responses** passed the automated checks, and "
             f"**{e['claims_validated']} of {e['claims_checked']} checkable statements** matched Chord's engine. "
-            + ("Every figure the AI stated could be verified." if all_ok else "Some statements could not be verified.")
+            + ("Every structured claim that was checked matched the engine." if all_ok else "Some statements could not be verified.")
             + "\n"
             f"- **{e['negotiations_meeting_32']} of {e['negotiations_recalculated']} proposed prices** reach the 32% "
             "target when the engine recalculates them; the others fall short, and the *review* column in "
