@@ -191,11 +191,11 @@ def test_guided_covers_three_models_and_three_requests_and_keeps_judgment_separa
     at = _guided()
     at.selectbox[0].set_value("What did each model say about the request?").run()
     assert at.selectbox[1].options == ["Austria", "Sweden", "Finland"]
-    assert at.radio[1].options == ["Gemini", "ChatGPT", "Claude"]
+    assert at.radio(key="g_provider").options == ["Gemini", "ChatGPT", "Claude"]
     for market in ("Austria", "Sweden", "Finland"):
         for provider in ("Gemini", "ChatGPT", "Claude"):
             at.selectbox[1].set_value(market).run()
-            at.radio[1].set_value(provider).run()
+            at.radio(key="g_provider").set_value(provider).run()
             assert not at.exception
             assert any("structured claims passed" in str(m.value) for m in at.markdown), (market, provider)
             assert any("Explanation quality (separate judgment)" in str(m.value) for m in at.markdown)
@@ -205,7 +205,7 @@ def test_guided_covers_three_models_and_three_requests_and_keeps_judgment_separa
 def test_wording_probe_is_separate_from_model_comparison():
     at = _guided()
     at.selectbox[0].set_value("Did passing the tests catch misleading wording?").run()
-    assert len(at.radio) == 2 and at.radio[1].label == "Which evidence would you inspect?"
+    assert at.radio(key="probe").label == "Which evidence would you inspect?"
     assert any("kept apart from the model comparison" in str(c.value) for c in at.caption)
 
 
@@ -213,15 +213,34 @@ def test_drill_into_evidence_and_back_restores_the_guided_choice():
     at = _guided()
     at.selectbox[0].set_value("What did each model say about the request?").run()
     at.selectbox[1].set_value("Sweden").run()
-    at.radio[1].set_value("Claude").run()
+    at.radio(key="g_provider").set_value("Claude").run()
     [b for b in at.button if b.label == "Check this proposal"][0].click().run()
     [b for b in at.button if b.label == "Explore the evidence: Model comparison"][0].click().run()
     assert at.radio[0].value == "Full dashboard" and at.selectbox[0].value == "Model comparison"
     [b for b in at.button if b.label == "← Back to the guided example"][0].click().run()
     assert at.radio[0].value == "Guided example"
-    assert (at.selectbox[0].value, at.selectbox[1].value, at.radio[1].value) == (
+    assert (at.selectbox[0].value, at.selectbox[1].value, at.radio(key="g_provider").value) == (
         "What did each model say about the request?", "Sweden", "Claude")
     assert any("Target met" in str(m.value) for m in at.markdown)  # the checked proposal is still open
+
+
+def test_failure_first_exercise_uses_recorded_evidence_and_survives_evidence_return():
+    at = _guided()
+    choice = at.radio(key="failure_first_choice")
+    assert choice.value is None and not at.metric  # nothing is revealed before the visitor answers
+    choice.set_value("Accept the explanation because the automated checks passed").run()
+    assert any("does not establish that the explanation is correct" in str(w.value) for w in at.warning)
+    at.radio(key="failure_first_choice").set_value("Recalculate the margin and check the approval route").run()
+    assert any(s.value.startswith("Correct approach") for s in at.success)
+    assert [(m.label, m.value) for m in at.metric] == [("Required target", "32%"),
+                                                       ("Recorded exact margin", "31.998778%")]
+    assert any("Sales review remains required" in str(m.value) for m in at.markdown)
+    at.button(key="failure_first_evidence").click().run()
+    assert at.radio(key="view").value == "Full dashboard" and at.selectbox[0].value == "Negotiation prices"
+    [b for b in at.button if b.label == "\u2190 Back to the guided example"][0].click().run()
+    assert not at.exception
+    assert at.radio(key="failure_first_choice").value == "Recalculate the margin and check the approval route"
+    assert any('getElementById("failure-first")' in h.proto.body for h in at.get("html"))
 
 
 def test_portfolio_return_link_and_chord_positioning():

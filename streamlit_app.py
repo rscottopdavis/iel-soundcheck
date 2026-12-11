@@ -55,7 +55,8 @@ MARKETS = {"Austria": "austria", "Sweden": "sweden", "Finland": "finland"}
 TRACKS = ["Does the quote meet the target?", "What did each model say about the request?",
           "Did passing the tests catch misleading wording?"]
 # Guided choices outlive a visit to the full dashboard, so "Back to the guided example" restores them.
-GUIDED_KEYS = ("g_track", "g_market", "g_provider", "g_offer", "reviewed_offer", "probe", "f_sc", "f_pv")
+GUIDED_KEYS = ("g_track", "g_market", "g_provider", "g_offer", "reviewed_offer", "probe", "f_sc", "f_pv",
+               "failure_first_choice")
 for _k in GUIDED_KEYS:
     if _k in ss:
         ss[_k] = ss[_k]
@@ -69,10 +70,16 @@ def finding(title: str, text: str) -> None:
 
 def _open_topic(topic: str) -> None:
     ss["view"], ss["topic"], ss["origin"], ss["_scroll"] = "Full dashboard", topic, "guided", "dashboard"
+    ss.pop("return_anchor", None)
+
+
+def _open_failure_evidence() -> None:
+    _open_topic("Negotiation prices")
+    ss["return_anchor"] = "failure-first"
 
 
 def _back_to_guided() -> None:
-    ss["view"], ss["_scroll"] = "Guided example", "guided-evidence"
+    ss["view"], ss["_scroll"] = "Guided example", ss.pop("return_anchor", "guided-evidence")
     ss.pop("origin", None)
 
 
@@ -95,6 +102,7 @@ def guided() -> None:
     # A recorded contradiction, not an invented model response. Keep the evidence file read-only.
     failures = [row for row in V.negotiations(B) if row["rationale_contradicted"]]
     if failures:
+        st.markdown('<div id="failure-first"></div>', unsafe_allow_html=True)
         with st.container(border=True):
             st.markdown("### Start here: would you trust this pricing recommendation?")
             case = failures[0]
@@ -121,7 +129,7 @@ def guided() -> None:
                 st.info("The control is architectural: the model cannot approve or change the quote. "
                         "A person reviews the engine result and the explanation.")
                 st.button("Inspect recorded negotiation evidence", key="failure_first_evidence",
-                          on_click=_open_topic, args=("Negotiation prices",))
+                          on_click=_open_failure_evidence)
     st.markdown("### Explore another part of the evaluation")
     track = st.selectbox("Choose a question", TRACKS, key="g_track")
     if track != TRACKS[2]:
